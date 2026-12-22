@@ -1,3 +1,4 @@
+import TypingEffect from './TypingEffect'
 import {
   Code2,
   Terminal,
@@ -41,6 +42,8 @@ function Hero() {
             Software Engineer | Test & Automation
           </h2>
 
+          
+        <TypingEffect />
           <p className="text-slate-400 text-lg mt-5 leading-relaxed max-w-xl">
             Building reliable software through Python
             automation, reusable test frameworks and

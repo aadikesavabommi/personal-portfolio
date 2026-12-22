@@ -10,3 +10,391 @@ body {
   background-color: #080f1e;
   color: #ffffff;
 }
+
+/* =========================================
+   PORTFOLIO ANIMATIONS
+========================================= */
+
+/* Fade in and slide up */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade in from the right */
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Floating effect */
+@keyframes floating {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+/* Homepage introduction */
+#home > div > div:first-child {
+  animation: fadeInUp 1s ease-out both;
+}
+
+/* Terminal entrance */
+#home > div > div:last-child {
+  animation: fadeInRight 1s ease-out both;
+}
+
+/* Float the terminal on larger screens */
+@media (min-width: 1024px) {
+  #home > div > div:last-child {
+    animation:
+      fadeInRight 1s ease-out both,
+      floating 4s ease-in-out 1s infinite;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #home > div > div {
+    animation: none !important;
+  }
+}
+/* =========================================
+   ANIMATED HERO BACKGROUND
+========================================= */
+
+#home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Keep content above background */
+#home > div {
+  position: relative;
+  z-index: 1;
+}
+
+/* Moving network grid */
+#home::before {
+  content: "";
+  position: absolute;
+  inset: -50px;
+
+  background-image:
+    linear-gradient(
+      rgba(34, 211, 238, 0.07) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(34, 211, 238, 0.07) 1px,
+      transparent 1px
+    );
+
+  background-size: 50px 50px;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black
+  );
+
+  animation: moveGrid 18s linear infinite;
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Animated cyan glow */
+#home::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  top: 0;
+  right: -100px;
+
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.15),
+    transparent 70%
+  );
+
+  animation: moveGlow 8s ease-in-out infinite;
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Grid animation */
+@keyframes moveGrid {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(50px, 50px);
+  }
+}
+
+/* Glow animation */
+@keyframes moveGlow {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-100px, 100px);
+  }
+}
+
+/* Mobile optimization */
+@media (max-width: 767px) {
+  #home::before {
+    animation: none;
+  }
+
+  #home::after {
+    width: 300px;
+    height: 300px;
+    animation: none;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #home::before,
+  #home::after {
+    animation: none !important;
+  }
+}
+
+/* Typing cursor animation */
+
+.typing-cursor {
+  animation: cursorBlink 0.8s infinite;
+}
+
+@keyframes cursorBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor {
+    animation: none;
+  }
+}
+
+/* =========================================
+   SCROLL REVEAL ANIMATIONS
+========================================= */
+
+.reveal-section > div {
+  opacity: 0;
+  transform: translateY(40px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.reveal-section.reveal-visible > div {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section > div {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =========================================
+   INTERACTIVE CARD ANIMATIONS
+========================================= */
+
+#skills article,
+#projects article,
+#certifications article,
+#education article,
+#experience article,
+#contact a,
+#about .grid.sm\:grid-cols-2 > div {
+  transition:
+    transform 0.35s ease,
+    scale 0.35s ease,
+    translate 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* Hover effects for mouse-enabled devices */
+@media (hover: hover) and (pointer: fine) {
+
+  #skills article:hover,
+  #projects article:hover,
+  #certifications article:hover,
+  #education article:hover,
+  #experience article:hover,
+  #contact a:hover,
+  #about .grid.sm\:grid-cols-2 > div:hover {
+
+    transform: translateY(-8px) scale(1.015);
+
+    translate: none;
+
+    border-color: rgba(34, 211, 238, 0.65);
+
+    box-shadow:
+      0 12px 35px rgba(34, 211, 238, 0.12),
+      0 0 20px rgba(34, 211, 238, 0.06);
+  }
+
+  /* Skill badge hover animation */
+  #skills article span {
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  #skills article span:hover {
+    transform: translateY(-3px) scale(1.05);
+    background-color: rgba(34, 211, 238, 0.14);
+    color: #67e8f9;
+  }
+
+  /* Project icons */
+  #projects article svg {
+    transition: transform 0.35s ease;
+  }
+
+  #projects article:hover > div:first-child svg {
+    transform: scale(1.15) rotate(-5deg);
+  }
+
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  #skills article,
+  #projects article,
+  #certifications article,
+  #education article,
+  #experience article,
+  #contact a,
+  #about .grid.sm\:grid-cols-2 > div,
+  #skills article span,
+  #projects article svg {
+    transition: none !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+  }
+
+}
+
+/* =========================================
+   ANIMATED NAVIGATION AND BUTTONS
+========================================= */
+
+/* Navigation underline */
+header nav > div a {
+  position: relative;
+}
+
+header nav > div a::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #22d3ee;
+  transition: width 0.3s ease;
+}
+
+/* Homepage button animations */
+#home a,
+#projects a {
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  header nav > div a:hover::after {
+    width: 100%;
+  }
+
+  #home a:hover,
+  #projects a:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+      0 0 15px rgba(34, 211, 238, 0.25),
+      0 8px 20px rgba(34, 211, 238, 0.12);
+  }
+
+  #home a:active,
+  #projects a:active {
+    transform: scale(0.97);
+  }
+
+}
+
+/* Keyboard navigation */
+header nav a:focus-visible,
+#home a:focus-visible,
+#projects a:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 5px;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  header nav > div a::after,
+  #home a,
+  #projects a {
+    transition: none !important;
+    transform: none !important;
+  }
+
+}
