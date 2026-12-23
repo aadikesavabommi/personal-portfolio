@@ -1,6 +1,7 @@
 import ProfilePicture from './ProfilePicture'
 import TypingEffect from './TypingEffect'
 import TechEcosystem from './TechEcosystem'
+import ParticleBackground from './ParticleBackground'
 
 import {
   Code2,
@@ -13,10 +14,16 @@ function Hero() {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center pt-28 pb-16 px-6 bg-[radial-gradient(ellipse_at_top_right,#123247,#080f1e_65%)]"
+      className="relative isolate overflow-hidden min-h-screen flex items-center pt-28 pb-16 px-6 bg-[radial-gradient(ellipse_at_top_right,#123247,#080f1e_65%)]"
     >
 
-      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-14 items-center">
+      {/* Animated Network Particle Background */}
+
+      <ParticleBackground />
+
+      {/* Main Hero Content */}
+
+      <div className="relative z-10 max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-14 items-center">
 
         {/* Professional Introduction */}
 
