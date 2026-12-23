@@ -1,4 +1,6 @@
+import ProfilePicture from './ProfilePicture'
 import TypingEffect from './TypingEffect'
+
 import {
   Code2,
   Terminal,
@@ -23,8 +25,11 @@ function Hero() {
 
       <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-14 items-center">
 
-        {/* Introduction */}
+        {/* Professional Introduction */}
+
         <div>
+
+          <ProfilePicture />
 
           <p className="text-cyan-400 font-semibold tracking-widest text-sm mb-6">
             SOFTWARE QUALITY & NETWORK ENGINEERING
@@ -42,8 +47,8 @@ function Hero() {
             Software Engineer | Test & Automation
           </h2>
 
-          
-        <TypingEffect />
+          <TypingEffect />
+
           <p className="text-slate-400 text-lg mt-5 leading-relaxed max-w-xl">
             Building reliable software through Python
             automation, reusable test frameworks and
@@ -51,6 +56,7 @@ function Hero() {
           </p>
 
           {/* Professional Details */}
+
           <div className="flex flex-wrap gap-6 mt-6 text-slate-300 text-sm">
 
             <span className="flex items-center gap-2">
@@ -65,7 +71,8 @@ function Hero() {
 
           </div>
 
-          {/* Buttons */}
+          {/* Action Buttons */}
+
           <div className="flex flex-wrap gap-4 mt-8">
 
             <a
@@ -90,9 +97,11 @@ function Hero() {
         </div>
 
         {/* Automation Terminal */}
+
         <div className="bg-[#0b1424] border border-slate-700 rounded-2xl overflow-hidden shadow-2xl">
 
           {/* Terminal Header */}
+
           <div className="flex items-center justify-between bg-slate-800/70 px-5 py-4 border-b border-slate-700">
 
             <div className="flex gap-2">
@@ -110,6 +119,7 @@ function Hero() {
           </div>
 
           {/* Terminal Content */}
+
           <div className="p-6 font-mono text-sm">
 
             <p className="text-cyan-400 mb-3">
@@ -121,6 +131,7 @@ function Hero() {
             </p>
 
             {tests.map((test) => (
+
               <div
                 key={test}
                 className="flex items-center justify-between gap-3 py-3 border-b border-slate-800"
@@ -136,12 +147,15 @@ function Hero() {
                 </span>
 
               </div>
+
             ))}
 
             {/* Test Results */}
+
             <div className="mt-6 p-4 rounded-lg bg-green-500/10 border border-green-500/30 flex items-center justify-between">
 
               <div>
+
                 <p className="text-green-400 font-bold">
                   15 Tests Passed
                 </p>
@@ -149,6 +163,7 @@ function Hero() {
                 <p className="text-slate-400 text-xs mt-2">
                   GitHub Actions - CI Successful
                 </p>
+
               </div>
 
               <span className="text-2xl font-bold text-green-400">
