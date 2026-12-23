@@ -28,13 +28,17 @@ function Hero() {
             SOFTWARE QUALITY & NETWORK ENGINEERING
           </p>
 
+          {/* Full Name */}
+
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight text-white">
-            Aadi Kesava
+            Aadi Kesava Reddy
             <br />
             <span className="text-cyan-400">
-              Reddy Bommi.
+              Bommi.
             </span>
           </h1>
+
+          {/* Professional Title */}
 
           <h2 className="text-xl md:text-2xl text-slate-200 mt-6 font-semibold">
             Software Engineer | Test & Automation
