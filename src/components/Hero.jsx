@@ -6,6 +6,7 @@ import {
   Code2,
   MapPin,
   Briefcase,
+  Download,
 } from 'lucide-react'
 
 function Hero() {
@@ -73,12 +74,16 @@ function Hero() {
 
           <div className="flex flex-wrap gap-4 mt-8">
 
+            {/* Explore My Work */}
+
             <a
               href="#projects"
               className="bg-cyan-400 text-slate-950 px-6 py-3 rounded-lg font-semibold hover:bg-cyan-300 transition"
             >
               Explore My Work
             </a>
+
+            {/* GitHub Profile */}
 
             <a
               href="https://github.com/aadikesavabommi"
@@ -88,6 +93,17 @@ function Hero() {
             >
               <Code2 size={20} />
               GitHub Profile
+            </a>
+
+            {/* Download Resume */}
+
+            <a
+              href="/Aadi_Kesava_Reddy_Bommi_Resume.pdf"
+              download="Aadi_Kesava_Reddy_Bommi_Resume.pdf"
+              className="flex items-center gap-2 border border-cyan-400 text-cyan-400 px-6 py-3 rounded-lg font-semibold hover:bg-cyan-400 hover:text-slate-950 hover:-translate-y-1 transition-all duration-300"
+            >
+              <Download size={20} />
+              Download Resume
             </a>
 
           </div>
