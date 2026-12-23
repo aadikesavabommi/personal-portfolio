@@ -4,15 +4,15 @@ import { Code2, ShieldCheck, Award } from 'lucide-react'
 const statistics = [
   {
     icon: Code2,
-    value: 5,
-    label: 'GitHub Projects',
-    description: 'Completed automation projects',
+    value: 6,
+    label: 'Featured Projects',
+    description: 'Personal and professional automation projects',
   },
   {
     icon: ShieldCheck,
-    value: 691,
+    value: 887,
     label: 'Documented Test Cases',
-    description: 'Across four testing frameworks',
+    description: 'Across five automation projects',
   },
   {
     icon: Award,

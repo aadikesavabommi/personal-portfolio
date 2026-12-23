@@ -1,4 +1,5 @@
 import { useState } from 'react'
+
 import {
   Code2,
   Network,
@@ -7,23 +8,59 @@ import {
   ShieldCheck,
   Check,
   ExternalLink,
+  Bot,
+  Briefcase,
 } from 'lucide-react'
 
 const github = 'https://github.com/aadikesavabommi'
 
 const projects = [
   {
+    icon: Bot,
+    title: 'AI-Powered Test Automation Platform',
+    category: 'AI & Automation',
+
+    organization: 'Cisco HackAIthon',
+
+    description:
+      'AI-powered automation platform integrating intelligent test case generation, REST API validation, automated test execution and failure analysis.',
+
+    features: [
+      '196 automated test cases with a 100% pass rate',
+      'Improved code coverage from 72% to 98%',
+      '46-test smoke suite with 76.5% fewer initial test cases compared to the full regression suite',
+      'Interactive Streamlit dashboard with 5 functional modules',
+      'FastAPI integration for automated test execution and result retrieval',
+    ],
+
+    technologies: [
+      'Python',
+      'Cisco pyATS',
+      'FastAPI',
+      'Streamlit',
+      'LLMs',
+      'Generative AI',
+      'REST APIs',
+    ],
+
+    result: '196 Tests | 98% Code Coverage',
+  },
+
+  {
     icon: Terminal,
     title: 'REST API Test Automation Framework',
     category: 'API Testing',
+
     description:
       'Reusable REST API testing framework for validating API functionality, response data and error handling.',
+
     features: [
       'CRUD operations and positive and negative testing',
       'Data-driven testing and JSON schema validation',
       'Reusable API client and logging',
       'HTML test reports and GitHub Actions CI/CD',
     ],
+
     technologies: [
       'Python',
       'Pytest',
@@ -31,21 +68,26 @@ const projects = [
       'JSON Schema',
       'GitHub Actions',
     ],
+
     result: '15 Tests Passed',
     repository: 'python-api-test-automation',
   },
+
   {
     icon: Code2,
     title: 'Python Test Automation Framework',
     category: 'Software Testing',
+
     description:
       'Modular Python-based automation framework designed for scalable and maintainable software testing.',
+
     features: [
       '83 automated test cases',
       'JSON-driven and parameterized testing',
       'Smoke and regression test suites',
       'HTML reporting and CI/CD integration',
     ],
+
     technologies: [
       'Python',
       'Pytest',
@@ -53,21 +95,26 @@ const projects = [
       'Linux',
       'GitHub Actions',
     ],
+
     result: '100% Code Coverage',
     repository: 'python-test-automation-framework',
   },
+
   {
     icon: ShieldCheck,
     title: 'Playwright UI Test Automation',
     category: 'UI Testing',
+
     description:
       'End-to-end e-commerce UI automation framework using Playwright and the Page Object Model design pattern.',
+
     features: [
       '71 automated test cases',
       'Page Object Model architecture',
       'Data-driven and cross-browser testing',
       'GitHub Actions CI/CD integration',
     ],
+
     technologies: [
       'Python',
       'Playwright',
@@ -75,21 +122,26 @@ const projects = [
       'POM',
       'GitHub Actions',
     ],
+
     result: '71 Test Cases',
     repository: 'playwright-ui-test-automation',
   },
+
   {
     icon: Network,
     title: 'Network Test Automation Framework',
     category: 'Network Automation',
+
     description:
       'Automated Cisco network testing and configuration validation framework for routers and switches.',
+
     features: [
       '522 network test cases',
       'Routing and switching validation',
       'Pre-check and post-check snapshots',
       'YAML-based testbed management',
     ],
+
     technologies: [
       'Python',
       'pyATS',
@@ -98,21 +150,27 @@ const projects = [
       'YAML',
       'Cisco IOS',
     ],
+
     result: '522 Test Cases',
+
     repository: 'network-test-automation-framework',
   },
+
   {
     icon: Database,
     title: 'Database & ETL Test Automation',
     category: 'Data Testing',
+
     description:
       'Database and ETL automation framework for validating e-commerce data, business rules and data integrity.',
+
     features: [
       'Database validation using SQL',
       'ETL pipeline testing',
       'Business rule and data integrity validation',
       'Source-to-target reconciliation',
     ],
+
     technologies: [
       'Python',
       'SQL',
@@ -120,13 +178,16 @@ const projects = [
       'Pytest',
       'Pandas',
     ],
+
     result: 'Data Quality Validation',
+
     repository: 'database-etl-test-automation',
   },
 ]
 
 const categories = [
   'All',
+  'AI & Automation',
   'API Testing',
   'Software Testing',
   'UI Testing',
@@ -153,6 +214,7 @@ function Projects() {
       <div className="max-w-7xl mx-auto">
 
         {/* Section Heading */}
+
         <div className="mb-10">
 
           <p className="text-cyan-400 text-sm font-semibold tracking-widest mb-4">
@@ -168,18 +230,20 @@ function Projects() {
 
           <p className="text-slate-400 text-lg mt-5 max-w-3xl">
             Hands-on automation projects demonstrating my
-            skills in software testing, API validation,
-            network automation and database testing.
+            skills in artificial intelligence, software testing,
+            API validation, network automation and database testing.
           </p>
 
         </div>
 
         {/* Project Filters */}
+
         <div className="flex flex-wrap gap-3 mb-10">
 
           {categories.map((category) => (
             <button
               key={category}
+              type="button"
               onClick={() => setActiveCategory(category)}
               aria-pressed={activeCategory === category}
               className={`px-4 py-2 rounded-lg text-sm font-medium border transition-colors ${
@@ -195,28 +259,32 @@ function Projects() {
         </div>
 
         {/* Project Cards */}
+
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
 
           {filteredProjects.map((project) => {
-
             const Icon = project.icon
 
             return (
               <article
-                key={project.repository}
-                className="flex flex-col bg-[#101c2e] border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-400/50 hover:-translate-y-1 transition-all duration-300"
+                key={project.title}
+                className="group flex flex-col bg-[#101c2e] border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-400/50 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(34,211,238,0.1)] transition-all duration-300 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
 
                 {/* Project Visual */}
+
                 <div className="h-36 flex items-center justify-center bg-gradient-to-br from-[#153447] to-[#0b1728] border-b border-slate-800">
 
-                  <div className="w-20 h-20 rounded-2xl flex items-center justify-center text-cyan-400 bg-cyan-400/10 border border-cyan-400/20">
+                  <div className="w-20 h-20 rounded-2xl flex items-center justify-center text-cyan-400 bg-cyan-400/10 border border-cyan-400/20 group-hover:scale-110 transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+
                     <Icon size={42} />
+
                   </div>
 
                 </div>
 
                 {/* Project Content */}
+
                 <div className="p-6 flex flex-col flex-1">
 
                   <p className="text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-3">
@@ -227,17 +295,36 @@ function Projects() {
                     {project.title}
                   </h3>
 
+                  {/* Organization */}
+
+                  {project.organization && (
+                    <div className="flex items-center gap-2 text-cyan-400 text-sm font-medium mb-4">
+
+                      <Briefcase size={16} />
+
+                      {project.organization}
+
+                    </div>
+                  )}
+
+                  {/* Description */}
+
                   <p className="text-slate-400 text-sm leading-relaxed mb-5">
                     {project.description}
                   </p>
 
                   {/* Project Result */}
+
                   <div className="flex items-center gap-2 bg-green-500/10 border border-green-500/20 text-green-400 rounded-lg px-3 py-2 mb-5 text-sm font-semibold">
-                    <Check size={16} />
+
+                    <Check size={16} className="shrink-0" />
+
                     {project.result}
+
                   </div>
 
                   {/* Features */}
+
                   <ul className="space-y-3 mb-6">
 
                     {project.features.map((feature) => (
@@ -245,17 +332,21 @@ function Projects() {
                         key={feature}
                         className="flex items-start gap-2 text-slate-300 text-sm"
                       >
+
                         <Check
                           size={15}
                           className="text-cyan-400 mt-1 shrink-0"
                         />
+
                         <span>{feature}</span>
+
                       </li>
                     ))}
 
                   </ul>
 
                   {/* Technology Stack */}
+
                   <div className="flex flex-wrap gap-2 mb-6 mt-auto">
 
                     {project.technologies.map((technology) => (
@@ -270,16 +361,35 @@ function Projects() {
                   </div>
 
                   {/* Repository Link */}
-                  <a
-                    href={`${github}/${project.repository}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 py-3 rounded-lg border border-slate-700 text-cyan-400 font-medium hover:bg-cyan-400 hover:text-slate-950 transition-colors"
-                  >
-                    <Code2 size={18} />
-                    View Repository
-                    <ExternalLink size={15} />
-                  </a>
+
+                  {project.repository ? (
+
+                    <a
+                      href={`${github}/${project.repository}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 py-3 rounded-lg border border-slate-700 text-cyan-400 font-medium hover:bg-cyan-400 hover:text-slate-950 transition-colors"
+                    >
+
+                      <Code2 size={18} />
+
+                      View Repository
+
+                      <ExternalLink size={15} />
+
+                    </a>
+
+                  ) : (
+
+                    <div className="flex items-center justify-center gap-2 py-3 rounded-lg border border-slate-700 text-slate-400 text-sm">
+
+                      <Briefcase size={18} />
+
+                      Professional Project
+
+                    </div>
+
+                  )}
 
                 </div>
 
@@ -290,6 +400,7 @@ function Projects() {
         </div>
 
         {/* View All Repositories */}
+
         <div className="mt-12 text-center">
 
           <a
@@ -298,8 +409,11 @@ function Projects() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-cyan-400 text-slate-950 px-6 py-3 rounded-lg font-semibold hover:bg-cyan-300 transition-colors"
           >
+
             <Code2 size={20} />
+
             View All GitHub Repositories
+
           </a>
 
         </div>
