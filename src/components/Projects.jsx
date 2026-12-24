@@ -10,6 +10,7 @@ import {
   ExternalLink,
   Bot,
   Briefcase,
+  BrainCircuit,
 } from 'lucide-react'
 
 const github = 'https://github.com/aadikesavabommi'
@@ -19,7 +20,6 @@ const projects = [
     icon: Bot,
     title: 'AI-Powered Test Automation Platform',
     category: 'AI & Automation',
-
     organization: 'Cisco HackAIthon',
 
     description:
@@ -44,6 +44,7 @@ const projects = [
     ],
 
     result: '196 Tests | 98% Code Coverage',
+    repository: 'ai-powered-test-automation',
   },
 
   {
@@ -152,7 +153,6 @@ const projects = [
     ],
 
     result: '522 Test Cases',
-
     repository: 'network-test-automation-framework',
   },
 
@@ -180,8 +180,37 @@ const projects = [
     ],
 
     result: 'Data Quality Validation',
-
     repository: 'database-etl-test-automation',
+  },
+
+  {
+    icon: BrainCircuit,
+    title: 'Customer Review Sentiment Analysis',
+    category: 'AI & Machine Learning',
+
+    description:
+      'An NLP-based machine learning application designed to analyze customer reviews and classify sentiments as positive, negative or neutral.',
+
+    features: [
+      'Natural language processing and text preprocessing',
+      'Feature extraction from customer reviews',
+      'Machine learning model training and evaluation',
+      'Sentiment prediction and classification validation',
+      'Interactive Streamlit application for sentiment analysis',
+    ],
+
+    technologies: [
+      'Python',
+      'NLP',
+      'PyTorch',
+      'Scikit-learn',
+      'Streamlit',
+      'Machine Learning',
+      'Git',
+    ],
+
+    result: 'Sentiment Classification',
+    repository: 'customer-review-sentiment-analysis',
   },
 ]
 
@@ -193,6 +222,7 @@ const categories = [
   'UI Testing',
   'Network Automation',
   'Data Testing',
+  'AI & Machine Learning',
 ]
 
 function Projects() {
@@ -229,9 +259,10 @@ function Projects() {
           </h2>
 
           <p className="text-slate-400 text-lg mt-5 max-w-3xl">
-            Hands-on automation projects demonstrating my
-            skills in artificial intelligence, software testing,
-            API validation, network automation and database testing.
+            Hands-on projects demonstrating my skills in
+            software testing, API validation, network
+            automation, database testing, artificial
+            intelligence and machine learning.
           </p>
 
         </div>
@@ -263,6 +294,7 @@ function Projects() {
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
 
           {filteredProjects.map((project) => {
+
             const Icon = project.icon
 
             return (
