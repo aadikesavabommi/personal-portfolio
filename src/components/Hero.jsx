@@ -38,11 +38,15 @@ function Hero() {
           {/* Full Name */}
 
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight text-white">
+
             Aadi Kesava Reddy
+
             <br />
+
             <span className="text-cyan-400">
               Bommi.
             </span>
+
           </h1>
 
           {/* Professional Title */}
@@ -64,20 +68,42 @@ function Hero() {
           <div className="flex flex-wrap gap-6 mt-6 text-slate-300 text-sm">
 
             <span className="flex items-center gap-2">
+
               <Briefcase
                 size={18}
                 className="text-cyan-400"
               />
-              Cisco Systems
+
+              Previously at Cisco Systems
+
             </span>
 
             <span className="flex items-center gap-2">
+
               <MapPin
                 size={18}
                 className="text-cyan-400"
               />
+
               Bengaluru, India
+
             </span>
+
+          </div>
+
+          {/* Availability Status */}
+
+          <div className="inline-flex items-center gap-2 mt-5 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-sm font-medium">
+
+            <span className="relative flex h-2.5 w-2.5">
+
+              <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-400" />
+
+            </span>
+
+            Open to Opportunities
 
           </div>
 
@@ -91,7 +117,9 @@ function Hero() {
               href="#projects"
               className="bg-cyan-400 text-slate-950 px-6 py-3 rounded-lg font-semibold hover:bg-cyan-300 transition"
             >
+
               Explore My Work
+
             </a>
 
             {/* GitHub Profile */}
@@ -102,8 +130,11 @@ function Hero() {
               rel="noopener noreferrer"
               className="flex items-center gap-2 border border-slate-600 px-6 py-3 rounded-lg hover:border-cyan-400 hover:text-cyan-400 transition"
             >
+
               <Code2 size={20} />
+
               GitHub Profile
+
             </a>
 
             {/* Download Resume */}
@@ -113,8 +144,11 @@ function Hero() {
               download="Aadi_Kesava_Reddy_Bommi_Resume.pdf"
               className="flex items-center gap-2 border border-cyan-400 text-cyan-400 px-6 py-3 rounded-lg font-semibold hover:bg-cyan-400 hover:text-slate-950 hover:-translate-y-1 transition-all duration-300"
             >
+
               <Download size={20} />
+
               Download Resume
+
             </a>
 
           </div>
