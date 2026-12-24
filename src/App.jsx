@@ -1,3 +1,5 @@
+import { Analytics } from '@vercel/analytics/react'
+
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Stats from './components/Stats'
@@ -33,6 +35,8 @@ function App() {
       </main>
 
       <Footer />
+
+      <Analytics />
     </>
   )
 }
