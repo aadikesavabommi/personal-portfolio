@@ -5,8 +5,12 @@ function ProfilePicture() {
       <div className="profile-image">
 
         <img
-          src="/profilepic.jpg"
+          src="/profilepic-optimized.jpg"
           alt="Aadi Kesava Reddy Bommi"
+          width={600}
+          height={534}
+          loading="eager"
+          fetchPriority="high"
         />
 
       </div>
