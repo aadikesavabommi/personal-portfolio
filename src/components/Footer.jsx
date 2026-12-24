@@ -13,13 +13,13 @@ function Footer() {
           </h3>
 
           <p className="text-slate-400 text-sm mt-2">
-            © {new Date().getFullYear()} Aadi Kesava Reddy Bommi.
+            &copy; {new Date().getFullYear()} Aadi Kesava Reddy Bommi.
             All rights reserved.
           </p>
 
         </div>
 
-        <p className="text-slate-500 text-sm">
+        <p className="text-slate-400 text-sm">
           Built with React & Tailwind CSS
         </p>
 

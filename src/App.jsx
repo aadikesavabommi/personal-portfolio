@@ -17,16 +17,21 @@ function App() {
     <>
       <ScrollProgress />
       <ScrollReveal />
+
       <Navbar />
-      <Hero />
-      <Stats />
-      <About />
-      <Experience />
-      <Skills />
-      <Projects />
-      <Certifications />
-      <Education />
-      <Contact />
+
+      <main id="main-content">
+        <Hero />
+        <Stats />
+        <About />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Certifications />
+        <Education />
+        <Contact />
+      </main>
+
       <Footer />
     </>
   )
