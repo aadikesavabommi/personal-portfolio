@@ -618,3 +618,27 @@ header nav a:focus-visible,
     transform: none;
   }
 }
+
+/* Project Modal Scrollbar */
+
+dialog {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 #101c2e;
+}
+
+dialog::-webkit-scrollbar {
+  width: 6px;
+}
+
+dialog::-webkit-scrollbar-track {
+  background: #101c2e;
+}
+
+dialog::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+dialog::-webkit-scrollbar-thumb:hover {
+  background: #22d3ee;
+}

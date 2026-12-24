@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ProjectModal from './ProjectModal'
 
 import {
   Code2,
@@ -11,6 +12,7 @@ import {
   Bot,
   Briefcase,
   BrainCircuit,
+  Eye,
 } from 'lucide-react'
 
 const github = 'https://github.com/aadikesavabommi'
@@ -24,6 +26,26 @@ const projects = [
 
     description:
       'AI-powered automation platform integrating intelligent test case generation, REST API validation, automated test execution and failure analysis.',
+
+    overview:
+      'An AI-powered test automation platform developed as part of Cisco HackAIthon to streamline software testing through intelligent test generation, automated execution, API validation and failure analysis.',
+
+    objective:
+      'Improve test coverage, reduce manual testing effort and accelerate software validation using AI-powered automation workflows.',
+
+    metrics: [
+      { value: '196', label: 'Automated Test Cases' },
+      { value: '98%', label: 'Code Coverage' },
+      { value: '100%', label: 'Test Pass Rate' },
+    ],
+
+    architecture: [
+      'User Input & Streamlit Dashboard',
+      'FastAPI Backend Services',
+      'AI-Powered Test Generation',
+      'Python & Cisco pyATS Test Execution',
+      'Test Results, Logs & Failure Analysis',
+    ],
 
     features: [
       '196 automated test cases with a 100% pass rate',
@@ -55,6 +77,21 @@ const projects = [
     description:
       'Reusable REST API testing framework for validating API functionality, response data and error handling.',
 
+    overview:
+      'A Python-based REST API automation framework built using Pytest and Requests to validate API endpoints, response structures, HTTP status codes and error-handling scenarios.',
+
+    objective:
+      'Develop a reusable and maintainable framework for automated API validation and continuous testing.',
+
+    architecture: [
+      'JSON Test Data & Configuration',
+      'Pytest Test Cases',
+      'Reusable Requests API Client',
+      'REST API Endpoints',
+      'Response & JSON Schema Validation',
+      'HTML Reports & GitHub Actions',
+    ],
+
     features: [
       'CRUD operations and positive and negative testing',
       'Data-driven testing and JSON schema validation',
@@ -81,6 +118,26 @@ const projects = [
 
     description:
       'Modular Python-based automation framework designed for scalable and maintainable software testing.',
+
+    overview:
+      'A reusable software test automation framework using Python and Pytest, incorporating modular test utilities, fixtures, assertions, parameterization and automated reporting.',
+
+    objective:
+      'Improve software testing reliability, maintainability and regression test coverage through reusable automation components.',
+
+    metrics: [
+      { value: '83', label: 'Automated Test Cases' },
+      { value: '100%', label: 'Code Coverage' },
+    ],
+
+    architecture: [
+      'JSON Test Data',
+      'Pytest Fixtures & Configuration',
+      'Reusable Test Utilities',
+      'Smoke & Regression Test Suites',
+      'Execution Results & Coverage Reports',
+      'GitHub Actions CI/CD',
+    ],
 
     features: [
       '83 automated test cases',
@@ -109,6 +166,21 @@ const projects = [
     description:
       'End-to-end e-commerce UI automation framework using Playwright and the Page Object Model design pattern.',
 
+    overview:
+      'An end-to-end browser automation framework developed to validate e-commerce application functionality using Playwright, Python and reusable Page Object Model components.',
+
+    objective:
+      'Automate critical user workflows and improve UI regression testing through maintainable, data-driven browser tests.',
+
+    architecture: [
+      'Test Data & Browser Configuration',
+      'Pytest Test Cases',
+      'Page Object Model',
+      'Playwright Browser Automation',
+      'UI Assertions & Validation',
+      'Test Results & CI/CD',
+    ],
+
     features: [
       '71 automated test cases',
       'Page Object Model architecture',
@@ -136,11 +208,27 @@ const projects = [
     description:
       'Automated Cisco network testing and configuration validation framework for routers and switches.',
 
+    overview:
+      'A network automation framework designed to validate Cisco network devices, interface status, routing protocols, switching functionality and network configuration changes using Python, pyATS and Genie.',
+
+    objective:
+      'Reduce manual network validation effort and improve the reliability of network infrastructure through automated testing and configuration checks.',
+
+    architecture: [
+      'YAML-Based Network Testbed',
+      'Cisco pyATS Device Connectivity',
+      'Cisco IOS Routers & Switches',
+      'Genie Parsing & Network State Validation',
+      'Pre-Check & Post-Check Comparison',
+      'Test Execution Reports',
+    ],
+
     features: [
       '522 network test cases',
       'Routing and switching validation',
       'Pre-check and post-check snapshots',
       'YAML-based testbed management',
+      'Network configuration and connectivity validation',
     ],
 
     technologies: [
@@ -163,6 +251,21 @@ const projects = [
 
     description:
       'Database and ETL automation framework for validating e-commerce data, business rules and data integrity.',
+
+    overview:
+      'A database and ETL testing framework developed to validate data transformations, database records, business rules and source-to-target consistency using Python and SQL.',
+
+    objective:
+      'Improve data quality and reliability by automating database validation, reconciliation and ETL testing workflows.',
+
+    architecture: [
+      'Source Data',
+      'ETL Processing & Transformations',
+      'PostgreSQL Database',
+      'Python & SQL Validation',
+      'Business Rules & Data Reconciliation',
+      'Data Quality Test Results',
+    ],
 
     features: [
       'Database validation using SQL',
@@ -190,6 +293,21 @@ const projects = [
 
     description:
       'An NLP-based machine learning application designed to analyze customer reviews and classify sentiments as positive, negative or neutral.',
+
+    overview:
+      'A natural language processing application that analyzes customer feedback using machine learning techniques and provides sentiment predictions through an interactive Streamlit interface.',
+
+    objective:
+      'Automate customer feedback classification and demonstrate practical NLP, machine learning and prediction validation workflows.',
+
+    architecture: [
+      'Customer Review Text',
+      'Text Preprocessing',
+      'Feature Extraction',
+      'Trained Machine Learning Model',
+      'Sentiment Classification',
+      'Streamlit Dashboard',
+    ],
 
     features: [
       'Natural language processing and text preprocessing',
@@ -226,7 +344,10 @@ const categories = [
 ]
 
 function Projects() {
+
   const [activeCategory, setActiveCategory] = useState('All')
+
+  const [selectedProject, setSelectedProject] = useState(null)
 
   const filteredProjects =
     activeCategory === 'All'
@@ -252,17 +373,22 @@ function Projects() {
           </p>
 
           <h2 className="text-4xl md:text-5xl font-bold text-white">
+
             Projects &{' '}
+
             <span className="text-cyan-400">
               Frameworks.
             </span>
+
           </h2>
 
           <p className="text-slate-400 text-lg mt-5 max-w-3xl">
+
             Hands-on projects demonstrating my skills in
             software testing, API validation, network
             automation, database testing, artificial
             intelligence and machine learning.
+
           </p>
 
         </div>
@@ -272,6 +398,7 @@ function Projects() {
         <div className="flex flex-wrap gap-3 mb-10">
 
           {categories.map((category) => (
+
             <button
               key={category}
               type="button"
@@ -283,8 +410,11 @@ function Projects() {
                   : 'bg-[#101c2e] text-slate-300 border-slate-700 hover:border-cyan-400 hover:text-cyan-400'
               }`}
             >
+
               {category}
+
             </button>
+
           ))}
 
         </div>
@@ -298,6 +428,7 @@ function Projects() {
             const Icon = project.icon
 
             return (
+
               <article
                 key={project.title}
                 className="group flex flex-col bg-[#101c2e] border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-400/50 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(34,211,238,0.1)] transition-all duration-300 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
@@ -320,16 +451,21 @@ function Projects() {
                 <div className="p-6 flex flex-col flex-1">
 
                   <p className="text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-3">
+
                     {project.category}
+
                   </p>
 
                   <h3 className="text-xl font-bold text-white mb-4">
+
                     {project.title}
+
                   </h3>
 
                   {/* Organization */}
 
                   {project.organization && (
+
                     <div className="flex items-center gap-2 text-cyan-400 text-sm font-medium mb-4">
 
                       <Briefcase size={16} />
@@ -337,12 +473,15 @@ function Projects() {
                       {project.organization}
 
                     </div>
+
                   )}
 
                   {/* Description */}
 
                   <p className="text-slate-400 text-sm leading-relaxed mb-5">
+
                     {project.description}
+
                   </p>
 
                   {/* Project Result */}
@@ -360,6 +499,7 @@ function Projects() {
                   <ul className="space-y-3 mb-6">
 
                     {project.features.map((feature) => (
+
                       <li
                         key={feature}
                         className="flex items-start gap-2 text-slate-300 text-sm"
@@ -373,6 +513,7 @@ function Projects() {
                         <span>{feature}</span>
 
                       </li>
+
                     ))}
 
                   </ul>
@@ -382,51 +523,64 @@ function Projects() {
                   <div className="flex flex-wrap gap-2 mb-6 mt-auto">
 
                     {project.technologies.map((technology) => (
+
                       <span
                         key={technology}
                         className="text-xs px-3 py-1.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300"
                       >
+
                         {technology}
+
                       </span>
+
                     ))}
 
                   </div>
 
-                  {/* Repository Link */}
+                  {/* Project Action Buttons */}
 
-                  {project.repository ? (
+                  <div className="flex flex-col gap-3">
 
-                    <a
-                      href={`${github}/${project.repository}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 py-3 rounded-lg border border-slate-700 text-cyan-400 font-medium hover:bg-cyan-400 hover:text-slate-950 transition-colors"
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      aria-haspopup="dialog"
+                      className="flex items-center justify-center gap-2 py-3 rounded-lg bg-cyan-400 text-slate-950 font-semibold hover:bg-cyan-300 transition-colors cursor-pointer"
                     >
 
-                      <Code2 size={18} />
+                      <Eye size={19} />
 
-                      View Repository
+                      View Details
 
-                      <ExternalLink size={15} />
+                    </button>
 
-                    </a>
+                    {project.repository && (
 
-                  ) : (
+                      <a
+                        href={`${github}/${project.repository}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 py-3 rounded-lg border border-slate-700 text-cyan-400 font-medium hover:border-cyan-400 hover:bg-cyan-400/10 transition-colors"
+                      >
 
-                    <div className="flex items-center justify-center gap-2 py-3 rounded-lg border border-slate-700 text-slate-400 text-sm">
+                        <Code2 size={18} />
 
-                      <Briefcase size={18} />
+                        View Repository
 
-                      Professional Project
+                        <ExternalLink size={15} />
 
-                    </div>
+                      </a>
 
-                  )}
+                    )}
+
+                  </div>
 
                 </div>
 
               </article>
+
             )
+
           })}
 
         </div>
@@ -451,6 +605,17 @@ function Projects() {
         </div>
 
       </div>
+
+      {/* Project Details Modal */}
+
+      {selectedProject && (
+
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+
+      )}
 
     </section>
   )
