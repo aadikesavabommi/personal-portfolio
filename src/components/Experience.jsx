@@ -8,21 +8,46 @@ const experiences = [
     location: 'Bengaluru, India',
 
     responsibilities: [
-      'Developed and maintained Python-based automation solutions using pyATS for software testing and feature validation.',
-      'Designed reusable test scripts and automation components to improve software quality and reliability.',
-      'Analyzed test failures, application logs and software behavior to troubleshoot technical issues.',
-      'Applied object-oriented programming principles to build maintainable automation code.',
-      'Collaborated with cross-functional development teams to validate features and resolve defects.',
-      'Leveraged GitHub Copilot and Generative AI to support software development and automation.',
+      'Developed and maintained Python-based automation scripts using Cisco pyATS and Genie to validate enterprise networking software, device functionality and network protocols.',
+
+      'Designed and executed functional, regression and Feature Integration Testing (FIT) test cases across routing and switching environments.',
+
+      'Built reusable test scripts and automation components using object-oriented programming principles to improve test maintainability and reliability.',
+
+      'Performed security and feature validation, including MACsec security policies, WebUI functionality and Post-Quantum Cryptography (PQC) code coverage analysis.',
+
+      'Integrated feature-interaction test suites into automated Click-to-Run execution workflows using Git, Jenkins and Linux environments.',
+
+      'Investigated automation failures, analyzed debugging logs, identified root causes and collaborated with development teams to resolve software defects.',
+
+      'Used Generative AI tools, including GitHub Copilot, to support automation script development, debugging and code improvements.',
     ],
 
     skills: [
       'Python',
-      'pyATS',
-      'Test Automation',
+      'Cisco pyATS',
+      'Genie',
       'OOP',
+      'Test Automation',
+      'Functional Testing',
+      'Regression Testing',
+      'Feature Integration Testing',
+      'WebUI Testing',
+      'Code Coverage',
+      'Network Automation',
+      'Routing & Switching',
+      'TCP/IP',
+      'MACsec',
+      'PQC Validation',
+      'Git',
+      'Jenkins',
       'Linux',
+      'CI/CD',
+      'Click-to-Run',
+      'Log Analysis',
       'Debugging',
+      'Root Cause Analysis',
+      'Generative AI',
       'GitHub Copilot',
     ],
   },
@@ -35,7 +60,9 @@ const experiences = [
 
     responsibilities: [
       'Processed, cleaned, and transformed 2M+ records using Python, Pandas, and SQL to ensure data accuracy and consistency.',
+
       'Automated ETL workflows and implemented data validation, quality checks, and error handling to improve efficiency and reliability.',
+
       'Collaborated with cross-functional teams to understand requirements, troubleshoot data issues, and deliver data-driven solutions.',
     ],
 
