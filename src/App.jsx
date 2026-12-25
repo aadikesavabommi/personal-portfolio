@@ -13,6 +13,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ScrollReveal from './components/ScrollReveal'
 import ScrollProgress from './components/ScrollProgress'
+import PortfolioChatbot from './components/PortfolioChatbot'
 
 function App() {
   return (
@@ -35,6 +36,8 @@ function App() {
       </main>
 
       <Footer />
+
+      <PortfolioChatbot />
 
       <Analytics />
     </>
