@@ -162,7 +162,7 @@ function Certifications() {
                     href={certification.certificate}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`View ${certification.title} certificate`}
+                    aria-label={`View Certificate - ${certification.title}`}
                     className="flex items-center justify-center gap-2 border border-slate-600 text-slate-200 px-4 py-3 rounded-lg text-sm font-semibold hover:border-cyan-400 hover:text-cyan-400 transition-all duration-300"
                   >
 
@@ -180,7 +180,7 @@ function Certifications() {
                     href={certification.credential}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Verify ${certification.title} credential`}
+                    aria-label={`Verify Credential - ${certification.title}`}
                     className="flex items-center justify-center gap-2 bg-cyan-400 text-slate-950 px-4 py-3 rounded-lg text-sm font-semibold hover:bg-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] transition-all duration-300"
                   >
 

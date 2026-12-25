@@ -1,0 +1,80 @@
+name: Portfolio Automation Tests
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  automation-tests:
+
+    name: Portfolio Regression Suite
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 30
+
+    env:
+      CI: true
+
+    steps:
+
+      # Checkout Repository
+
+      - name: Checkout source code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      # Configure Node.js
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24.14.0'
+          cache: 'npm'
+
+      # Install Project Dependencies
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Install Playwright Browsers
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+
+      # Execute Full Regression Suite
+
+      - name: Run portfolio automation tests
+        run: npm test
+
+      # Upload HTML Report
+
+      - name: Upload Playwright HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: portfolio-playwright-report
+          path: playwright-report/
+          retention-days: 30
+
+      # Upload Failure Screenshots and Traces
+
+      - name: Upload test failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: portfolio-test-failures
+          path: test-results/
+          retention-days: 15
