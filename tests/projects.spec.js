@@ -85,6 +85,32 @@ const projects = [
     result: 'Sentiment Classification',
   },
 
+  // Portfolio End-to-End Test Automation Framework
+
+  {
+    title: 'Portfolio End-to-End Test Automation Framework',
+    category: 'End-to-End Testing',
+    repository: 'personal-portfolio',
+    architecture: 'Page Object Model & Reusable Fixtures',
+    technology: 'Axe-core',
+    result: '332 Passed | 0 Failed (Initial CI Run)',
+
+    ciUrl:
+      'https://github.com/aadikesavabommi/personal-portfolio/actions',
+
+    filterId: '020',
+    modalId: '021',
+
+    metrics: [
+      '67',
+      '332',
+      '100%',
+      'Unique Test Cases',
+      'Passed Executions',
+      'Executed Test Pass Rate',
+    ],
+  },
+
 ]
 
 
@@ -135,6 +161,34 @@ test.describe('Portfolio Project Tests', () => {
         `${GITHUB_URL}/${project.repository}`
       )
 
+      // Validate GitHub Actions CI Link
+
+      if (project.ciUrl) {
+
+        const ciLink = card.getByRole('link', {
+          name: 'View CI Results',
+          exact: true,
+        })
+
+        await expect(ciLink).toBeVisible()
+
+        await expect(ciLink).toHaveAttribute(
+          'href',
+          project.ciUrl
+        )
+
+        await expect(ciLink).toHaveAttribute(
+          'target',
+          '_blank'
+        )
+
+        await expect(ciLink).toHaveAttribute(
+          'rel',
+          /noopener/
+        )
+
+      }
+
     }
 
     await expect(
@@ -148,12 +202,15 @@ test.describe('Portfolio Project Tests', () => {
 
 
   // TC_PROJECT_002 to TC_PROJECT_008
+  // TC_PROJECT_020
 
   // Data-Driven Project Category Filtering
 
   for (const [index, project] of projects.entries()) {
 
-    const testId = String(index + 2).padStart(3, '0')
+    const testId =
+      project.filterId ??
+      String(index + 2).padStart(3, '0')
 
     test(`TC_PROJECT_${testId} - Verify ${project.category} filter`, async ({
       projectsPage,
@@ -183,12 +240,15 @@ test.describe('Portfolio Project Tests', () => {
 
 
   // TC_PROJECT_009 to TC_PROJECT_015
+  // TC_PROJECT_021
 
   // Data-Driven Project Modal Validation
 
   for (const [index, project] of projects.entries()) {
 
-    const testId = String(index + 9).padStart(3, '0')
+    const testId =
+      project.modalId ??
+      String(index + 9).padStart(3, '0')
 
     test(`TC_PROJECT_${testId} - Verify ${project.title} modal`, async ({
       projectsPage,

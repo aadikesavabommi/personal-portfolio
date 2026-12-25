@@ -330,6 +330,62 @@ const projects = [
     result: 'Sentiment Classification',
     repository: 'customer-review-sentiment-analysis',
   },
+
+  // Portfolio End-to-End Test Automation Framework
+
+  {
+    icon: ShieldCheck,
+    title: 'Portfolio End-to-End Test Automation Framework',
+    category: 'End-to-End Testing',
+
+    description:
+      'End-to-end regression testing framework for my React portfolio using Playwright, JavaScript, Page Object Model and GitHub Actions.',
+
+    overview:
+      'A browser automation framework that validates the portfolio’s navigation, interactive chatbot, contact form, project filters and modals, responsive layouts and accessibility. The initial full regression suite passed locally on Windows and in GitHub Actions on Linux.',
+
+    objective:
+      'Build a maintainable regression suite that catches functional and accessibility defects and provides automated feedback whenever the portfolio code changes.',
+
+    metrics: [
+      { value: '67', label: 'Unique Test Cases' },
+      { value: '332', label: 'Passed Executions' },
+      { value: '100%', label: 'Executed Test Pass Rate' },
+    ],
+
+    architecture: [
+      'GitHub Actions & Local Test Runner',
+      'Vite Production Build & Preview',
+      'Playwright Test Runner & Configuration',
+      'Page Object Model & Reusable Fixtures',
+      'Browser Automation & Mocked API Responses',
+      'Assertions, Axe Scans & HTML Reports',
+    ],
+
+    features: [
+      'Initial regression baseline: 332 passed, 0 failed and 3 intentionally skipped out of 335 scheduled executions',
+      'Seven suites covering smoke, navigation, chatbot, contact, project functionality, responsive layout and accessibility',
+      'Chromium, Firefox and WebKit plus Chrome and Safari mobile emulation',
+      'Page Object Model, reusable fixtures and data-driven test cases',
+      'Mocked Formspree responses for success, errors and network failures without sending real emails',
+      'GitHub Actions CI with HTML reports and failure diagnostics; initial Linux run verified on 25 December 2026',
+    ],
+
+    technologies: [
+      'JavaScript',
+      'Playwright',
+      'Node.js',
+      'Axe-core',
+      'POM',
+      'API Mocking',
+      'GitHub Actions',
+    ],
+
+    result: '332 Passed | 0 Failed (Initial CI Run)',
+    repository: 'personal-portfolio',
+    ciUrl:
+      'https://github.com/aadikesavabommi/personal-portfolio/actions',
+  },
 ]
 
 const categories = [
@@ -341,10 +397,10 @@ const categories = [
   'Network Automation',
   'Data Testing',
   'AI & Machine Learning',
+  'End-to-End Testing',
 ]
 
 function Projects() {
-
   const [activeCategory, setActiveCategory] = useState('All')
 
   const [selectedProject, setSelectedProject] = useState(null)
@@ -554,6 +610,8 @@ function Projects() {
 
                     </button>
 
+                    {/* GitHub Repository */}
+
                     {project.repository && (
 
                       <a
@@ -568,6 +626,33 @@ function Projects() {
                         View Repository
 
                         <ExternalLink size={15} />
+
+                      </a>
+
+                    )}
+
+                    {/* GitHub Actions CI Results */}
+
+                    {project.ciUrl && (
+
+                      <a
+                        href={project.ciUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 py-3 rounded-lg border border-slate-700 text-cyan-400 font-medium hover:border-cyan-400 hover:bg-cyan-400/10 transition-colors"
+                      >
+
+                        <ShieldCheck
+                          size={18}
+                          aria-hidden="true"
+                        />
+
+                        View CI Results
+
+                        <ExternalLink
+                          size={15}
+                          aria-hidden="true"
+                        />
 
                       </a>
 
