@@ -27,9 +27,9 @@ network engineering, and data science.
 | Metric | Achievement |
 |---|---:|
 | Portfolio projects | 8 |
-| Unique automated test cases | 69 |
+| Unique automated test cases | 84 |
 | Desktop and mobile browser configurations | 5 |
-| Latest successful local test executions | 342 |
+| Latest successful local test executions | 417 |
 | Latest local test failures | 0 |
 | Local pass rate excluding skipped tests | 100% |
 | Initial GitHub Actions test executions passed | 332 |
@@ -135,6 +135,7 @@ personal-portfolio/
 |   |-- smoke.spec.js
 |   |-- navigation.spec.js
 |   |-- chatbot.spec.js
+|   |-- chatbot-conversation.spec.js
 |   |-- contact.spec.js
 |   |-- projects.spec.js
 |   |-- responsive.spec.js
@@ -167,8 +168,8 @@ flowchart TD
 
 ## Automated Test Coverage
 
-The latest local regression suite contains 69 unique test cases
-distributed across seven test suites.
+The latest local regression suite contains 84 unique test cases
+distributed across eight test suites.
 
 | Test Suite | Unique Test Cases | Passed Executions |
 |---|---:|---:|
@@ -179,7 +180,8 @@ distributed across seven test suites.
 | Project Cards and Modals | 21 | 105 |
 | Responsive Layout Testing | 5 | 25 |
 | Accessibility Testing | 5 | 25 |
-| **Total** | **69** | **342** |
+| Chatbot Conversation Testing | 15 | 75 |
+| **Total** | **84** | **417** |
 
 ## Verified Regression Results
 
@@ -190,14 +192,14 @@ were successfully executed on December 25, 2026.
 
 | Metric | Result |
 |---|---:|
-| Unique test cases | 69 |
+| Unique test cases | 84 |
 | Browser configurations | 5 |
-| Scheduled test executions | 345 |
-| Passed executions | 342 |
+| Scheduled test executions | 420 |
+| Passed executions | 417 |
 | Failed executions | 0 |
 | Intentionally skipped executions | 3 |
 | Pass rate excluding skipped tests | 100% |
-| Local execution duration | 6.5 minutes |
+| Local execution duration | 7.9 minutes |
 | Operating system | Windows |
 
 The three skipped executions correspond to the mobile-only navigation
@@ -227,7 +229,7 @@ View the automation workflow and execution history:
 https://github.com/aadikesavabommi/personal-portfolio/actions
 
 The original CI results are retained as a verified baseline.
-The expanded 69-test suite has passed locally and its updated
+The expanded 84-test suite has passed locally and its updated
 CI results will be available through subsequent workflow executions.
 
 ## Cross-Browser Testing
@@ -236,12 +238,12 @@ Latest local regression results:
 
 | Configuration | Scheduled | Passed | Skipped |
 |---|---:|---:|---:|
-| Desktop Chromium | 69 | 68 | 1 |
-| Desktop Firefox | 69 | 68 | 1 |
-| Desktop WebKit | 69 | 68 | 1 |
-| Mobile Chrome | 69 | 69 | 0 |
-| Mobile Safari | 69 | 69 | 0 |
-| **Total** | **345** | **342** | **3** |
+| Desktop Chromium | 84 | 83 | 1 |
+| Desktop Firefox | 84 | 83 | 1 |
+| Desktop WebKit | 84 | 83 | 1 |
+| Mobile Chrome | 84 | 84 | 0 |
+| Mobile Safari | 84 | 84 | 0 |
+| **Total** | **420** | **417** | **3** |
 
 Mobile testing uses Playwright device emulation rather than
 physical devices.
@@ -403,6 +405,7 @@ Windows PowerShell users can use `npm.cmd` and `npx.cmd` instead of
 
 ```bash
 npx playwright test tests/chatbot.spec.js
+npx playwright test tests/chatbot-conversation.spec.js
 ```
 
 ### Execute Project Tests

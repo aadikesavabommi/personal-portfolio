@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react'
 
 import {
@@ -30,8 +29,160 @@ const welcomeMessage = {
   text: "Hi! 👋 I'm Aadi's Portfolio Assistant. Ask me about his experience, technical skills, projects or certifications. You can also send him a message directly.",
 }
 
+// Normalize casual questions
+
+function normalizeQuestion(question) {
+  return question
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/[^\p{L}\p{N}'\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+// Conversational responses
+
+function getCasualResponse(question) {
+  const q = normalizeQuestion(question)
+
+  // Greetings
+
+  if (/^(hi+|hello+|hey+|hiya|hlo|hi there|hello there|hey there|namaste|namaskar)$/.test(q)) {
+    return {
+      text: 'Hi! 👋 How can I help you today?',
+    }
+  }
+
+  if (/^(good morning|gm|morning)$/.test(q)) {
+    return {
+      text: 'Good morning! 😊 Hope you are having a wonderful day. How can I help you?',
+    }
+  }
+
+  if (/^(good afternoon|ga|afternoon)$/.test(q)) {
+    return {
+      text: 'Good afternoon! 😊 How can I help you today?',
+    }
+  }
+
+  if (/^(good evening|ge|evening)$/.test(q)) {
+    return {
+      text: 'Good evening! 😊 How can I assist you today?',
+    }
+  }
+
+  // Handle greetings followed by casual questions
+
+  const casualQuestion = q.replace(
+    /^(hi+|hello+|hey+|hiya|hlo)\s+/,
+    ''
+  )
+
+  // How are you?
+
+  if (/^(how are you|how r u|how are u|how r you|how ru|howru|hru|hw are you|hw are u|hw r you|hw r u|hw ru|hwru|how r ya|how are ya|how you|how u doing|hw r u doing|how you doing|how are you doing|how r u doing|how do you do|how's it going|hows it going|how is it going)( today)?$/.test(casualQuestion)) {
+    return {
+      text: "I'm fine, thank you for asking! 😊 How are you?",
+    }
+  }
+
+  // What's up?
+
+  if (/^(what's up|whats up|what is up|wassup|wazzup|sup)$/.test(casualQuestion)) {
+    return {
+      text: "Not much! 😊 I'm here to help you explore Aadi's portfolio. What would you like to know?",
+    }
+  }
+
+  // Positive responses
+
+  if (/^(i'm|im|i am|doing|feeling)?\s*(fine|good|great|okay|ok|well|excellent|awesome|fantastic|not bad)( today)?(\s+(thanks|thank you|too))?$/.test(q)) {
+    return {
+      text: "Glad to hear that! 😊 Would you like to know more about Aadi's experience, skills or projects?",
+    }
+  }
+
+  // Negative responses
+
+  if (/^(i'm|im|i am|feeling)?\s*(not good|not fine|not well|sad|upset|tired|not great|having a bad day)$/.test(q)) {
+    return {
+      text: "I'm sorry to hear that. I hope your day gets better. Let me know if I can help you explore Aadi's portfolio.",
+    }
+  }
+
+  // Thanks
+
+  if (/^(thank you|thanks|thankyou|thx|ty|tq|thank u|thanks a lot|thank you so much|many thanks)$/.test(q)) {
+    return {
+      text: "You're welcome! 😊 Feel free to ask me anything about Aadi's portfolio.",
+    }
+  }
+
+  // Identity
+
+  if (/^(who are you|who r u|who are u|who r you|what are you|are you a bot|are you human|are you ai|are you aadi|what is your name|what's your name|whats your name)$/.test(casualQuestion)) {
+    return {
+      text: "I'm Aadi's automated Portfolio Assistant, not Aadi himself. I can answer questions about his professional experience, skills, projects and certifications.",
+    }
+  }
+
+  // What can you do?
+
+  if (/^(what can you do|what do you do|can you help me|help|help me|how can you help me)$/.test(casualQuestion)) {
+    return {
+      text: "Of course! I can help you learn about Aadi's work experience, technical skills, projects, certifications, resume and job availability. You can also contact him directly.",
+    }
+  }
+
+  // Appreciation
+
+  if (/^(nice|nice work|good job|well done|amazing|wow|impressive|great work|excellent work|cool|beautiful|nice website|great website|awesome website|nice portfolio|great portfolio|awesome portfolio|impressive portfolio)$/.test(q)) {
+    return {
+      text: "Thank you! 😊 I'm happy you like it. Feel free to explore Aadi's projects and professional experience.",
+    }
+  }
+
+  // Acknowledgements
+
+  if (/^(yes|yeah|yep|sure|alright|understood|got it|okay thanks|ok thanks)$/.test(q)) {
+    return {
+      text: "Great! Let me know what you would like to explore next.",
+    }
+  }
+
+  if (/^(no|nope|not now|maybe later)$/.test(q)) {
+    return {
+      text: "No problem! I'll be here whenever you need assistance. 😊",
+    }
+  }
+
+  // Farewells
+
+  if (/^(bye+|goodbye|good bye|see you|see u|take care|cya|good night|gn|bye bye|talk to you later)$/.test(q)) {
+    return {
+      text: "Goodbye! 👋 Thank you for visiting Aadi's portfolio. Have a wonderful day!",
+    }
+  }
+
+  return null
+}
+
+// Professional portfolio responses
+
 function getBotResponse(question) {
   const q = question.toLowerCase().trim()
+
+  // Check for conversational responses first.
+  // Exact matching prevents greetings from overriding
+  // longer professional questions.
+
+  const casualResponse = getCasualResponse(question)
+
+  if (casualResponse) {
+    return casualResponse
+  }
+
+  // Resume
 
   if (/resume|cv|download/.test(q)) {
     return {
@@ -42,11 +193,15 @@ function getBotResponse(question) {
     }
   }
 
+  // Job opportunities
+
   if (/available|availability|opportunity|opportunities|hiring|hire|looking for|job/.test(q)) {
     return {
       text: 'Aadi is open to professional opportunities in SDET, Software Test & Automation Engineering, Network Engineering and Network Automation Engineering. You can contact him directly using the Contact Aadi tab.',
     }
   }
+
+  // Work experience
 
   if (/experience|cisco|aivariant|internship|employment|worked/.test(q)) {
     return {
@@ -56,6 +211,8 @@ function getBotResponse(question) {
     }
   }
 
+  // Certifications
+
   if (/certification|certificate|certified|ccna|practitioner/.test(q)) {
     return {
       text: 'Aadi holds the Cisco Certified Network Associate (CCNA) and Cisco AI Tech Practitioner certifications.',
@@ -63,6 +220,8 @@ function getBotResponse(question) {
       linkText: 'View Certifications',
     }
   }
+
+  // Projects
 
   if (/project|github|portfolio|hackathon|hakaithon/.test(q)) {
     return {
@@ -72,6 +231,8 @@ function getBotResponse(question) {
     }
   }
 
+  // Data science
+
   if (/data science|data scientist|machine learning|nlp|pandas|etl/.test(q)) {
     return {
       text: 'Aadi has experience with Python, SQL, Pandas, data preprocessing, ETL automation and data validation. His technical skill set also includes Machine Learning, NLP and Scikit-learn.',
@@ -79,6 +240,8 @@ function getBotResponse(question) {
       linkText: 'View Technical Skills',
     }
   }
+
+  // Technical skills
 
   if (/skill|technology|technologies|python|automation|network|selenium|playwright|testing|pyats|tools/.test(q)) {
     return {
@@ -88,6 +251,8 @@ function getBotResponse(question) {
     }
   }
 
+  // LinkedIn
+
   if (/linkedin/.test(q)) {
     return {
       text: 'You can connect with Aadi on LinkedIn.',
@@ -96,17 +261,23 @@ function getBotResponse(question) {
     }
   }
 
+  // Contact information
+
   if (/contact|email|message|reach/.test(q)) {
     return {
       text: 'You can reach Aadi through the Contact Aadi tab. Enter your name, email address and message to send him an inquiry directly.',
     }
   }
 
+  // Location
+
   if (/location|where|bengaluru|bangalore/.test(q)) {
     return {
       text: 'Aadi is based in Bengaluru, Karnataka, India.',
     }
   }
+
+  // About Aadi
 
   if (/who|about|introduce|background/.test(q)) {
     return {
@@ -116,17 +287,15 @@ function getBotResponse(question) {
     }
   }
 
-  if (/^(hi|hello|hey|good morning|good afternoon|good evening)[!. ]*$/.test(q)) {
-    return {
-      text: 'Hello! 👋 How can I help you today? Ask me about Aadi’s experience, projects, skills or job availability.',
-    }
-  }
+  // Additional thank-you messages
 
   if (/thank/.test(q)) {
     return {
       text: "You're welcome! Feel free to explore the portfolio or send Aadi a message.",
     }
   }
+
+  // Unknown question fallback
 
   return {
     text: "I don't have a predefined answer to that question yet. Try asking about Aadi's experience, skills, projects, certifications or resume. For other questions, please use the Contact Aadi tab.",
@@ -266,7 +435,9 @@ function PortfolioChatbot() {
         throw new Error('Submission failed')
       }
 
-      setStatus('Thank you! Your message has been submitted successfully.')
+      setStatus(
+        'Thank you! Your message has been submitted successfully.'
+      )
 
       setFormData({
         name: '',
@@ -412,7 +583,9 @@ function PortfolioChatbot() {
                     >
 
                       <span className="sr-only">
-                        {message.role === 'user' ? 'You: ' : 'Assistant: '}
+                        {message.role === 'user'
+                          ? 'You: '
+                          : 'Assistant: '}
                       </span>
 
                       <p>{message.text}</p>
@@ -421,7 +594,11 @@ function PortfolioChatbot() {
                         <a
                           href={message.link}
                           download={message.download || undefined}
-                          target={message.link.startsWith('https://') ? '_blank' : undefined}
+                          target={
+                            message.link.startsWith('https://')
+                              ? '_blank'
+                              : undefined
+                          }
                           rel="noopener noreferrer"
                           onClick={() => {
                             if (message.link.startsWith('#')) {
@@ -482,7 +659,9 @@ function PortfolioChatbot() {
                     type="text"
                     aria-label="Ask a question"
                     value={input}
-                    onChange={(event) => setInput(event.target.value)}
+                    onChange={(event) =>
+                      setInput(event.target.value)
+                    }
                     maxLength={300}
                     placeholder="Ask me a question..."
                     className={fieldClass}
@@ -637,7 +816,10 @@ function PortfolioChatbot() {
                     role="status"
                     className="flex items-start gap-2 rounded-lg border border-emerald-400/30 bg-emerald-400/10 p-3 text-sm text-emerald-300"
                   >
-                    <CheckCircle size={19} className="mt-0.5 shrink-0" />
+                    <CheckCircle
+                      size={19}
+                      className="mt-0.5 shrink-0"
+                    />
                     {status}
                   </div>
                 )}
@@ -664,7 +846,11 @@ function PortfolioChatbot() {
       <button
         ref={launcherRef}
         type="button"
-        aria-label={isOpen ? 'Close portfolio assistant' : 'Open portfolio assistant'}
+        aria-label={
+          isOpen
+            ? 'Close portfolio assistant'
+            : 'Open portfolio assistant'
+        }
         aria-expanded={isOpen}
         aria-controls={isOpen ? 'portfolio-chatbot' : undefined}
         onClick={() => {
